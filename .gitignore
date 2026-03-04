@@ -1,0 +1,31 @@
+# --- Python Environment ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.env
+
+# --- Data Files (Crucial for your EHR project) ---
+# We ignore CSVs because they contain patient data and are very large
+*.csv
+*.xlsx
+*.sql
+*.sqlite
+
+# If you want to keep specific CSVs (like your mapping file), 
+# uncomment the line below:
+# !mapping_file.csv
+
+# --- Database & Sensitive Info ---
+# To protect your DB passwords and local settings
+.database_conf
+secrets.json
+
+# --- OS & IDE Specific ---
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.log
