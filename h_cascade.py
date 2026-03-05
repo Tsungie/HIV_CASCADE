@@ -680,12 +680,21 @@ if __name__ == "__main__":
     df_merged = df_merged.dropna(subset=['Province'])
     df_merged = df_merged[df_merged['age'] >= 0]
     # Create the new column based on the conditions
-    df_merged['recency tracking'] = df_merged.apply(
-           lambda row: "Tracked" if (row['Province'] in ['Harare', 'Bulawayo'] or row['District'] == 'Zvimba') and row['age'] >= 15 else "Not tracked", 
-           axis=1
-     )
+   # Initialize columns first to ensure they always exist
+    df_merged['recency tracking'] = "Not tracked"
+    if 'Recency Result' not in df_merged.columns:
+     df_merged['Recency Result'] = None
 
-    # Set 'Recency Result' to None/NaN for rows where 'recency tracking' is "Not tracked"
+# Vectorized update (faster and safer than .apply)
+if not df_merged.empty:
+    mask = (
+        (df_merged['Province'].isin(['Harare', 'Bulawayo'])) | 
+        (df_merged['District'] == 'Zvimba')
+    ) & (df_merged['age'] >= 15)
+    
+    df_merged.loc[mask, 'recency tracking'] = "Tracked"
+
+# This will no longer throw a KeyError
     df_merged.loc[df_merged['recency tracking'] == "Not tracked", 'Recency Result'] = None
 
     # Define the list of ANC-related reasons
